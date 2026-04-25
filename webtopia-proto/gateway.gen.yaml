@@ -2,15 +2,20 @@ version: v2
 managed:
   enabled: true
   override:
+    - file_option: go_package_prefix
+      value: github.com/Quatton/webtopia/webtopia-gateway/gen
+  disable:
     - file_option: go_package
-      value: github.com/Quatton/webtopia/gateway/gen
+      module: buf.build/bufbuild/protovalidate
 plugins:
   - local: protoc-gen-go
     out: ../webtopia-gateway/gen
     opt: paths=source_relative
-  - local: protoc-gen-go-grpc
+  - local: protoc-gen-connect-go
     out: ../webtopia-gateway/gen
-    opt: paths=source_relative
+    opt:
+      - paths=source_relative
+      - simple
 
 inputs:
   - module: .

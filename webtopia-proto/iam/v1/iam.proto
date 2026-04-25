@@ -2,6 +2,7 @@ syntax = "proto3";
 
 package iam.v1;
 
+import "google/api/annotations.proto";
 import "iam/v1/types.proto";
 
 option go_package = "github.com/Quatton/webtopia/proto/iam/v1;iamv1";
@@ -10,13 +11,25 @@ option go_package = "github.com/Quatton/webtopia/proto/iam/v1;iamv1";
 service IAMService {
   // OAuth2 Token Endpoint
   // Handles grant_types like 'authorization_code' or 'refresh_token'
-  rpc ExchangeToken(ExchangeTokenRequest) returns (ExchangeTokenResponse);
+  rpc ExchangeToken(ExchangeTokenRequest) returns (ExchangeTokenResponse) {
+    option (google.api.http) = {
+      post: "/v1/token"
+      body: "*"
+    };
+  }
 
   // OIDC UserInfo Endpoint
-  rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
+  rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse) {
+    option (google.api.http) = {get: "/v1/userinfo"};
+  }
 
   // Rigid Authorization Check
-  rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse);
+  rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse) {
+    option (google.api.http) = {
+      post: "/v1/authorize"
+      body: "*"
+    };
+  }
 }
 
 // Messages for the IAMService RPCs

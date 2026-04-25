@@ -1,4 +1,4 @@
-module github.com/Quatton/webtopia/services/iam
+module github.com/Quatton/webtopia/webtopia-iam
 
 go 1.26.2
 
