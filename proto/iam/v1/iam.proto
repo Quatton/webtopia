@@ -6,50 +6,54 @@ import "iam/v1/types.proto";
 
 option go_package = "github.com/Quatton/webtopia/proto/iam/v1;iamv1";
 
-/// IAMService defines the gRPC service for handling authentication and authorization.
+// IAMService defines the gRPC service for handling authentication and authorization.
 service IAMService {
   // OAuth2 Token Endpoint
   // Handles grant_types like 'authorization_code' or 'refresh_token'
-  rpc ExchangeToken(TokenRequest) returns (TokenResponse);
+  rpc ExchangeToken(ExchangeTokenRequest) returns (ExchangeTokenResponse);
 
   // OIDC UserInfo Endpoint
-  rpc GetUserInfo(UserInfoRequest) returns (User);
+  rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
 
   // Rigid Authorization Check
   rpc Authorize(AuthorizeRequest) returns (AuthorizeResponse);
 }
 
-/// Messages for the IAMService RPCs
-message TokenRequest {
-  string grant_type    = 1; // "authorization_code", "refresh_token"
-  string code          = 2; // The code from the redirect
-  string redirect_uri  = 3;
-  string client_id     = 4;
+// Messages for the IAMService RPCs
+message ExchangeTokenRequest {
+  string grant_type = 1; // "authorization_code", "refresh_token"
+  string code = 2; // The code from the redirect
+  string redirect_uri = 3;
+  string client_id = 4;
   string client_secret = 5;
 }
 
-/// TokenResponse includes both access_token and id_token for OIDC compliance. The id_token is a JWT that contains user identity information, which can be used by the client to understand who the user is without needing to call the UserInfo endpoint immediately.
-message TokenResponse {
-  string access_token  = 1;
-  string id_token      = 2; // OIDC specific (JWT containing user identity)
+// TokenResponse includes both access_token and id_token for OIDC compliance. The id_token is a JWT that contains user identity information, which can be used by the client to understand who the user is without needing to call the UserInfo endpoint immediately.
+message ExchangeTokenResponse {
+  string access_token = 1;
+  string id_token = 2; // OIDC specific (JWT containing user identity)
   string refresh_token = 3;
-  int32  expires_in    = 4;
-  string token_type    = 5; // Usually "Bearer"
+  int32 expires_in = 4;
+  string token_type = 5; // Usually "Bearer"
 }
 
-/// UserInfoRequest is designed to be simple, as it relies on the Bearer token provided in the gRPC Metadata (headers) for authentication. The server will extract the token from the metadata, validate it, and then return the corresponding user information. This approach keeps the request message clean and leverages standard practices for token-based authentication.
-message UserInfoRequest {
+// UserInfoRequest is designed to be simple, as it relies on the Bearer token provided in the gRPC Metadata (headers) for authentication. The server will extract the token from the metadata, validate it, and then return the corresponding user information. This approach keeps the request message clean and leverages standard practices for token-based authentication.
+message GetUserInfoRequest {
   // Implicitly uses the Bearer token in the gRPC Metadata (headers)
 }
 
-/// AuthorizeRequest is designed to be flexible and can be used for various authorization checks. It includes the user's subject (sub), the required permission (which specifies the resource type and action), and an optional resource_id to specify which particular resource the permission check is for. This allows for fine-grained access control based on both the type of action and the specific resource being accessed.
-message AuthorizeRequest {
-  string     sub                 = 1;
-  Permission required_permission = 2;
-  string     resource_id         = 3;
+message GetUserInfoResponse {
+  User user = 1;
 }
 
-/// AuthorizeResponse simply indicates whether the requested action is allowed or not. This can be extended in the future to include additional information, such as reasons for denial or a list of permissions that the user has, but for now it serves as a straightforward response to an authorization check.
+// AuthorizeRequest is designed to be flexible and can be used for various authorization checks. It includes the user's subject (sub), the required permission (which specifies the resource type and action), and an optional resource_id to specify which particular resource the permission check is for. This allows for fine-grained access control based on both the type of action and the specific resource being accessed.
+message AuthorizeRequest {
+  string sub = 1;
+  Permission required_permission = 2;
+  string resource_id = 3;
+}
+
+// AuthorizeResponse simply indicates whether the requested action is allowed or not. This can be extended in the future to include additional information, such as reasons for denial or a list of permissions that the user has, but for now it serves as a straightforward response to an authorization check.
 message AuthorizeResponse {
   bool allowed = 1;
 }
