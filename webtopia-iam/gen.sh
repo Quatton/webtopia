@@ -1,0 +1,1 @@
+buf generate --template ../webtopia-proto/iam.gen.yaml ../webtopia-proto

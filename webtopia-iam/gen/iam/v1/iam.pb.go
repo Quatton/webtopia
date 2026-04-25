@@ -4,7 +4,7 @@
 // 	protoc        (unknown)
 // source: iam/v1/iam.proto
 
-package iamv1
+package gen
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -396,7 +396,9 @@ const file_iam_v1_iam_proto_rawDesc = "" +
 	"IAMService\x12L\n" +
 	"\rExchangeToken\x12\x1c.iam.v1.ExchangeTokenRequest\x1a\x1d.iam.v1.ExchangeTokenResponse\x12F\n" +
 	"\vGetUserInfo\x12\x1a.iam.v1.GetUserInfoRequest\x1a\x1b.iam.v1.GetUserInfoResponse\x12@\n" +
-	"\tAuthorize\x12\x18.iam.v1.AuthorizeRequest\x1a\x19.iam.v1.AuthorizeResponseB0Z.github.com/Quatton/webtopia/proto/iam/v1;iamv1b\x06proto3"
+	"\tAuthorize\x12\x18.iam.v1.AuthorizeRequest\x1a\x19.iam.v1.AuthorizeResponseB}\n" +
+	"\n" +
+	"com.iam.v1B\bIamProtoP\x01Z,github.com/Quatton/webtopia/webtopia-iam/gen\xa2\x02\x03IXX\xaa\x02\x06Iam.V1\xca\x02\x06Iam\\V1\xe2\x02\x12Iam\\V1\\GPBMetadata\xea\x02\aIam::V1b\x06proto3"
 
 var (
 	file_iam_v1_iam_proto_rawDescOnce sync.Once

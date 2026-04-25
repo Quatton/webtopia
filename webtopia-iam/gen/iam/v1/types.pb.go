@@ -4,7 +4,7 @@
 // 	protoc        (unknown)
 // source: iam/v1/types.proto
 
-package iamv1
+package gen
 
 import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
@@ -272,7 +272,10 @@ const file_iam_v1_types_proto_rawDesc = "" +
 	"\fResourceType\x12\x1d\n" +
 	"\x19RESOURCE_TYPE_UNSPECIFIED\x10\x00\x12\x1a\n" +
 	"\x16RESOURCE_TYPE_DOCUMENT\x10\x01\x12\x1e\n" +
-	"\x1aRESOURCE_TYPE_USER_PROFILE\x10\x02B0Z.github.com/Quatton/webtopia/proto/iam/v1;iamv1b\x06proto3"
+	"\x1aRESOURCE_TYPE_USER_PROFILE\x10\x02B\x7f\n" +
+	"\n" +
+	"com.iam.v1B\n" +
+	"TypesProtoP\x01Z,github.com/Quatton/webtopia/webtopia-iam/gen\xa2\x02\x03IXX\xaa\x02\x06Iam.V1\xca\x02\x06Iam\\V1\xe2\x02\x12Iam\\V1\\GPBMetadata\xea\x02\aIam::V1b\x06proto3"
 
 var (
 	file_iam_v1_types_proto_rawDescOnce sync.Once

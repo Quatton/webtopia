@@ -1,0 +1,1 @@
+buf generate --template ../webtopia-proto/gateway.gen.yaml ../webtopia-proto

@@ -4,7 +4,7 @@
 // - protoc             (unknown)
 // source: iam/v1/iam.proto
 
-package iamv1
+package gen
 
 import (
 	context "context"
