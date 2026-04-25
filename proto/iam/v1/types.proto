@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package iam.v1;
+
+option go_package = "github.com/Quatton/webtopia/proto/iam/v1;iamv1";
+
+/// Generic action types for permissions. This can be extended as needed.
+enum Action {
+  ACTION_UNSPECIFIED = 0;
+  ACTION_READ        = 1;
+  ACTION_WRITE       = 2;
+  ACTION_DELETE      = 3;
+  ACTION_ADMIN       = 4;
+}
+
+/// Resource types for permissions. This can be extended as needed.
+enum ResourceType {
+  RESOURCE_TYPE_UNSPECIFIED  = 0;
+  RESOURCE_TYPE_DOCUMENT     = 1;
+  RESOURCE_TYPE_USER_PROFILE = 2;
+}
+
+/// Permission message defines a specific permission for a resource and action.
+message Permission {
+  ResourceType resource_type = 1; // e.g., "document", "user_profile"
+  Action       action        = 2;
+}
+
+/// Role message defines a role with a set of permissions.
+message User {
+  string          id    = 1;
+  string          sub   = 2; // OIDC "Subject" (unique ID)
+  string          email = 3;
+  repeated string roles = 4;
+}
